@@ -635,6 +635,56 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
   .progress-steps{min-width:750px}
   .progress-mobile-hint{display:block}
 }
+/* Cover Ring: 3D step selector; the wizard content and completion rules remain unchanged. */
+.progress-wrap{isolation:isolate}
+.cover-ring-controls{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:7px;align-items:center}
+.cover-ring-arrow{width:39px;height:39px;display:grid;place-items:center;cursor:pointer;border:1px solid #C9D7BB;border-radius:50%;background:#FFFFFF;color:#365321;font:500 27px/1 'DM Sans',Arial,sans-serif;transition:background .2s,border-color .2s,transform .2s}
+.cover-ring-arrow:hover:not(:disabled){background:#E7F2D3;border-color:#78974B;transform:scale(1.06)}
+.cover-ring-arrow:disabled{opacity:.28;cursor:not-allowed}
+.cover-ring-arrow:focus-visible,.cover-ring-viewport:focus-visible{outline:3px solid #B9D915;outline-offset:2px}
+.progress-viewport.cover-ring-viewport{height:122px;overflow:hidden;perspective:950px;scroll-behavior:auto;position:relative;outline-offset:-3px;touch-action:pan-y;user-select:none}
+.progress-steps.cover-ring-track{position:relative;height:100%;width:100%;min-width:0;display:block;margin:0;transform-style:preserve-3d;isolation:isolate}
+.progress-steps.cover-ring-track .step-dot{position:absolute;top:50%;left:50%;width:223px;height:104px;flex:none;border:1px solid #CCD8B8;border-radius:17px;background:linear-gradient(145deg,#FFFFFF 0%,#F2F6EA 100%);padding:0;cursor:pointer;box-shadow:0 10px 26px rgba(32,56,21,.1);transform:translate(-50%,-50%) translateX(var(--ring-x,0px)) rotateY(var(--ring-angle,0deg)) scale(var(--ring-scale,1));opacity:var(--ring-opacity,1);transition:transform .58s cubic-bezier(.2,.78,.2,1),opacity .42s ease,box-shadow .3s,border-color .3s;will-change:transform}
+.progress-steps.cover-ring-track .step-dot::before{display:none!important}
+.progress-steps.cover-ring-track .step-dot.active{background:linear-gradient(145deg,#2F4920,#1F3518);border-color:#77994A;box-shadow:0 15px 33px rgba(33,63,22,.25),0 0 0 2px #B9D915}
+.progress-steps.cover-ring-track .step-dot.done:not(.active){border-color:#9DBA79;background:linear-gradient(135deg,#F9FDF3,#E8F1D6)}
+.progress-steps.cover-ring-track .step-dot.locked{opacity:var(--ring-opacity,1);filter:saturate(.65)}
+.progress-steps.cover-ring-track .step-dot:hover:not(.locked){border-color:#85AC42;box-shadow:0 15px 29px rgba(32,56,21,.18)}
+.progress-steps.cover-ring-track .step-dot:focus-visible{outline:3px solid #B9D915;outline-offset:2px;border-radius:17px}
+.ring-face{position:relative;display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;overflow:hidden;pointer-events:none}
+.ring-topline{display:flex;justify-content:center;align-items:center;gap:9px;color:#7F9270;font:800 10px 'DM Sans',Arial,sans-serif;letter-spacing:.07em}
+.ring-icon{font:600 18px/1 'DM Sans',Arial,sans-serif;color:#688B3A}
+.progress-steps.cover-ring-track .step-dot .step-name{position:static;display:block;height:auto;max-width:100%;padding:0;color:#385326;font:800 13px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.035em;white-space:nowrap;text-align:center}
+.progress-steps.cover-ring-track .step-dot .step-index{position:static;transform:none;color:inherit;font:800 10px/1.2 'DM Sans',Arial,sans-serif}
+.ring-status{color:#87967B;font:600 9px/1.3 'DM Sans',Arial,sans-serif}
+.progress-steps.cover-ring-track .step-dot.active .ring-topline{color:#C7E58D}
+.progress-steps.cover-ring-track .step-dot.active .ring-icon{color:#C4E64C}
+.progress-steps.cover-ring-track .step-dot.active .step-name{color:#FFFFFF;font-size:15px}
+.progress-steps.cover-ring-track .step-dot.active .ring-status{color:#E3F4BA}
+.ring-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 48px 3px;color:#6E8060;font:600 10px 'DM Sans',Arial,sans-serif}
+.ring-count{min-width:124px;font-variant-numeric:tabular-nums}
+.ring-count strong{color:#365321}
+.ring-markers{display:flex;justify-content:center;align-items:center;gap:5px;flex:1}
+.ring-markers span{display:block;width:16px;height:4px;border-radius:8px;background:#D6DECE;transition:background .25s,width .25s}
+.ring-markers span.done{background:#789C46}
+.ring-markers span.active{width:30px;background:#B9D915}
+.ring-tip{min-width:124px;text-align:right}
+@media (min-width:991px) and (min-height:720px){
+  .top-bar{height:clamp(206px,23svh,230px)}
+  .progress-wrap{padding:9px 18px 7px}
+}
+@media(max-width:650px){
+  .cover-ring-controls{grid-template-columns:30px minmax(0,1fr) 30px;gap:2px}
+  .cover-ring-arrow{width:29px;height:29px;font-size:22px}
+  .progress-viewport.cover-ring-viewport{height:115px}
+  .progress-steps.cover-ring-track .step-dot{width:197px;height:98px}
+  .ring-foot{padding:0 2px 4px;gap:5px;flex-wrap:wrap}
+  .ring-count{min-width:0}.ring-tip{min-width:0;font-size:9px}
+  .ring-markers{order:3;width:100%;flex-basis:100%;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .progress-steps.cover-ring-track .step-dot,.ring-markers span,.cover-ring-arrow{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -681,10 +731,18 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
     <span class="progress-overline" id="wizardStepLabel">BƯỚC 1 · MỤC ĐÍCH</span>
     <div class="progress-label">Bước <span id="doneCount">1</span> / <span id="totalSteps">9</span></div>
   </div>
-  <div class="progress-viewport" id="progressViewport">
-    <nav class="progress-steps" id="progressSteps" aria-label="Điều hướng nhanh giữa 9 bước"></nav>
+  <div class="cover-ring-controls" aria-label="Điều hướng Cover Ring 3D">
+    <button class="cover-ring-arrow" type="button" id="ringPrev" aria-label="Về bước trước" title="Bước trước">‹</button>
+    <div class="progress-viewport cover-ring-viewport" id="progressViewport" tabindex="0" aria-label="Vuốt hoặc dùng phím mũi tên để chuyển bước">
+      <nav class="progress-steps cover-ring-track" id="progressSteps" aria-label="Chọn một trong 9 bước"></nav>
+    </div>
+    <button class="cover-ring-arrow" type="button" id="ringNext" aria-label="Đến bước tiếp theo" title="Bước tiếp theo">›</button>
   </div>
-  <div class="progress-mobile-hint" aria-hidden="true">⇄ Vuốt ngang để xem tên đủ 9 bước</div>
+  <div class="ring-foot">
+    <span class="ring-count" id="ringCount">01 / 09 · Mục đích</span>
+    <div class="ring-markers" id="ringMarkers" aria-hidden="true"></div>
+    <span class="ring-tip" aria-hidden="true">⇄ Vuốt để chuyển bước</span>
+  </div>
 </div>
 
 <div class="main">
@@ -1345,6 +1403,7 @@ const STEP_LABELS = [
   'MỤC ĐÍCH','NGƯỜI XEM','PHONG CÁCH','PHỐI MÀU',
   'SỐ SLIDE','LAYOUT','TÙY CHỌN','NỘI DUNG','HOÀN TẤT'
 ];
+const STEP_ICONS = ['◎','◉','✧','◒','▤','▦','⚙','✎','✓'];
 const STEP_HELP = [
   'Chọn một mục đích để tiếp tục',
   'Chọn nhóm khán giả phù hợp',
@@ -1675,21 +1734,61 @@ function setOutputPlatform(platform) {
 
 function initProgress() {
   const w = document.getElementById('progressSteps');
+  const markers=document.getElementById('ringMarkers');
   document.getElementById('totalSteps').textContent = TOTAL;
   for(let i=0;i<TOTAL;i++){
     const d=document.createElement('button');
     d.type='button';
     d.className='step-dot'; d.id='dot'+i; w.appendChild(d);
+    const face=document.createElement('span');
+    face.className='ring-face'; d.appendChild(face);
+    const top=document.createElement('span');
+    top.className='ring-topline'; face.appendChild(top);
+    const icon=document.createElement('span');
+    icon.className='ring-icon'; icon.setAttribute('aria-hidden','true');
+    icon.textContent=STEP_ICONS[i]; top.appendChild(icon);
+    const number=document.createElement('span');
+    number.className='step-index'; number.textContent=String(i+1).padStart(2,'0')+' / '+String(TOTAL).padStart(2,'0');
+    number.setAttribute('aria-hidden','true'); top.appendChild(number);
     const name=document.createElement('span');
     name.className='step-name'; name.textContent=STEP_LABELS[i];
     name.setAttribute('aria-hidden','true');
-    d.appendChild(name);
-    const number=document.createElement('span');
-    number.className='step-index'; number.textContent=String(i+1);
-    number.setAttribute('aria-hidden','true');
-    d.appendChild(number);
+    face.appendChild(name);
+    const status=document.createElement('span');
+    status.className='ring-status'; status.id='ringStatus'+i;
+    status.setAttribute('aria-hidden','true'); face.appendChild(status);
+    const marker=document.createElement('span');
+    marker.id='ringMarker'+i; markers.appendChild(marker);
     d.addEventListener('click',() => navigateToStep(i));
   }
+  document.getElementById('ringPrev').addEventListener('click',()=>navigateStep(-1));
+  document.getElementById('ringNext').addEventListener('click',()=>navigateStep(1));
+  const viewport=document.getElementById('progressViewport');
+  viewport.addEventListener('keydown',(event)=>{
+    if(event.key==='ArrowLeft' || event.key==='ArrowRight'){
+      event.preventDefault();
+      navigateStep(event.key==='ArrowRight'?1:-1);
+    }
+  });
+  let start=null, lastSwipe=0;
+  viewport.addEventListener('pointerdown',(event)=>{
+    if(event.pointerType==='mouse' && event.button!==0) return;
+    start={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  viewport.addEventListener('pointerup',(event)=>{
+    if(!start || event.pointerId!==start.id) return;
+    const dx=event.clientX-start.x;
+    const dy=event.clientY-start.y;
+    start=null;
+    if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.25){
+      lastSwipe=Date.now();
+      navigateStep(dx<0?1:-1);
+    }
+  });
+  viewport.addEventListener('pointercancel',()=>{start=null;});
+  viewport.addEventListener('click',(event)=>{
+    if(Date.now()-lastSwipe<350){event.preventDefault();event.stopPropagation();}
+  },true);
   showStep(0,false);
 }
 
@@ -1708,17 +1807,36 @@ function stepComplete(index) {
 function refreshProgress() {
   document.getElementById('doneCount').textContent=currentStep+1;
   document.getElementById('wizardStepLabel').textContent='BƯỚC '+(currentStep+1)+' · '+STEP_LABELS[currentStep];
+  document.getElementById('ringCount').innerHTML='<strong>'+String(currentStep+1).padStart(2,'0')+' / '+String(TOTAL).padStart(2,'0')+'</strong> · '+STEP_LABELS[currentStep];
   const reachable=highestReachableStep();
   for(let i=0;i<TOTAL;i++){
     const d=document.getElementById('dot'+i);
     const locked=i>reachable;
+    const offset=i-currentStep;
+    const depth=Math.abs(offset);
+    const sign=Math.sign(offset);
+    const slot=depth===0?0:depth===1?1:depth===2?1.73:2.30;
+    const compact=window.matchMedia('(max-width:650px)').matches;
+    const gap=compact?120:166;
+    d.style.setProperty('--ring-x',sign*slot*gap+'px');
+    d.style.setProperty('--ring-angle',sign*(depth===0?0:-38)+'deg');
+    d.style.setProperty('--ring-scale',String([1,.81,.63,.48][Math.min(depth,3)]));
+    d.style.setProperty('--ring-opacity',String([1,.85,.58,.31][Math.min(depth,3)]));
+    d.style.zIndex=String(10-Math.min(depth,8));
+    d.style.visibility=depth>3?'hidden':'visible';
+    d.style.pointerEvents=depth>3?'none':'auto';
+    d.tabIndex=depth>2?-1:0;
     d.className='step-dot'+(i<currentStep?' done':i===currentStep?' active':'')+(locked?' locked':'');
     d.setAttribute('aria-label','Bước '+(i+1)+': '+STEP_LABELS[i]+(locked?' — cần hoàn tất các bước trước':''));
     d.setAttribute('aria-disabled',String(locked));
     if (i===currentStep) d.setAttribute('aria-current','step');
     else d.removeAttribute('aria-current');
     d.title='Bước '+(i+1)+' · '+STEP_LABELS[i]+(locked?' (chưa mở)':' — nhấp để chuyển nhanh');
+    document.getElementById('ringStatus'+i).textContent=i===currentStep?'ĐANG THỰC HIỆN':locked?'CHƯA MỞ':i<currentStep?'ĐÃ HOÀN TẤT':'SẴN SÀNG';
+    document.getElementById('ringMarker'+i).className=i===currentStep?'active':i<currentStep?'done':'';
   }
+  document.getElementById('ringPrev').disabled=currentStep===0;
+  document.getElementById('ringNext').disabled=currentStep===TOTAL-1 || !stepComplete(currentStep);
   const next=document.getElementById('wizardNext');
   const back=document.getElementById('wizardBack');
   const last=currentStep===TOTAL-1;
@@ -1752,14 +1870,6 @@ function showStep(index,scroll=true) {
     step.setAttribute('aria-hidden',String(!active));
   });
   refreshProgress();
-  const track=document.getElementById('progressViewport');
-  const dot=document.getElementById('dot'+index);
-  if (track && dot && track.scrollWidth>track.clientWidth+2) {
-    const trackBox=track.getBoundingClientRect();
-    const dotBox=dot.getBoundingClientRect();
-    const center=track.scrollLeft+(dotBox.left-trackBox.left)+(dotBox.width/2);
-    track.scrollTo({left:Math.max(0,center-track.clientWidth/2),behavior:scroll?'smooth':'auto'});
-  }
   if (scroll) document.querySelector('.progress-wrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -2272,6 +2382,7 @@ function initWeather() {
 initSlidePromptBridge();
 initWeather();
 initProgress();
+window.addEventListener('resize',()=>refreshProgress());
 initPalette();
 initCardKeyboard();
 updateTypography();
