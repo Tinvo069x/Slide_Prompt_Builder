@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="slide-prompt-bridge" content="slide-prompt-builder-v1">
-<title>Slide Prompt Builder</title>
+<title>Slide Prompt Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -635,32 +635,38 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
   .progress-steps{min-width:750px}
   .progress-mobile-hint{display:block}
 }
-/* Cover Ring: 3D step selector; the wizard content and completion rules remain unchanged. */
+/* Radial Arc: nine-step selector; workflow and completion rules unchanged. */
 .progress-wrap{isolation:isolate}
 .cover-ring-controls{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:7px;align-items:center}
-.cover-ring-arrow{width:39px;height:39px;display:grid;place-items:center;cursor:pointer;border:1px solid #C9D7BB;border-radius:50%;background:#FFFFFF;color:#365321;font:500 27px/1 'DM Sans',Arial,sans-serif;transition:background .2s,border-color .2s,transform .2s}
+.cover-ring-arrow{width:39px;height:39px;display:grid;place-items:center;cursor:pointer;border:1px solid #C9D7BB;border-radius:50%;background:#fff;color:#365321;font:500 27px/1 'DM Sans',Arial,sans-serif;transition:background .2s,border-color .2s,transform .2s}
 .cover-ring-arrow:hover:not(:disabled){background:#E7F2D3;border-color:#78974B;transform:scale(1.06)}
 .cover-ring-arrow:disabled{opacity:.28;cursor:not-allowed}
 .cover-ring-arrow:focus-visible,.cover-ring-viewport:focus-visible{outline:3px solid #B9D915;outline-offset:2px}
-.progress-viewport.cover-ring-viewport{height:122px;overflow:hidden;perspective:950px;scroll-behavior:auto;position:relative;outline-offset:-3px;touch-action:pan-y;user-select:none}
-.progress-steps.cover-ring-track{position:relative;height:100%;width:100%;min-width:0;display:block;margin:0;transform-style:preserve-3d;isolation:isolate}
-.progress-steps.cover-ring-track .step-dot{position:absolute;top:50%;left:50%;width:223px;height:104px;flex:none;border:1px solid #CCD8B8;border-radius:17px;background:linear-gradient(145deg,#FFFFFF 0%,#F2F6EA 100%);padding:0;cursor:pointer;box-shadow:0 10px 26px rgba(32,56,21,.1);transform:translate(-50%,-50%) translateX(var(--ring-x,0px)) rotateY(var(--ring-angle,0deg)) scale(var(--ring-scale,1));opacity:var(--ring-opacity,1);transition:transform .58s cubic-bezier(.2,.78,.2,1),opacity .42s ease,box-shadow .3s,border-color .3s;will-change:transform}
+.progress-viewport.cover-ring-viewport{height:220px;overflow:hidden;scroll-behavior:auto;position:relative;outline-offset:-3px;touch-action:pan-y;user-select:none}
+.progress-steps.cover-ring-track{position:relative;height:100%;width:100%;min-width:0;display:block;margin:0;isolation:isolate}
+.arc-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arc-guide path{fill:none;stroke:#B6C9A3;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.arc-guide .arc-mobile{display:none}
+.arc-hub{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;background:linear-gradient(145deg,#486B30,#243D18);color:white;box-shadow:0 0 0 5px #F8FAF1,0 0 0 6px #C4D5B0,0 9px 22px #25401726;pointer-events:none}
+.arc-hub-icon{font:600 23px/1 'DM Sans',Arial,sans-serif;color:#D0E87D}
+.arc-hub-count{font:800 9px/1.1 'DM Sans',Arial,sans-serif;color:#D1E6AE;letter-spacing:.07em}
+.arc-hub-name{font:800 12px/1.2 'DM Sans',Arial,sans-serif;max-width:100%;overflow-wrap:normal}
+.arc-hub-status{font:700 8px/1.2 'DM Sans',Arial,sans-serif;color:#E5F3C7}
+.progress-steps.cover-ring-track .step-dot{position:absolute;top:var(--arc-y);left:var(--arc-x);width:11%;height:auto;min-width:0;flex:none;border:0;border-radius:9px;background:transparent;padding:0;cursor:pointer;box-shadow:none;transform:translate(-50%,-20px);z-index:2}
 .progress-steps.cover-ring-track .step-dot::before{display:none!important}
-.progress-steps.cover-ring-track .step-dot.active{background:linear-gradient(145deg,#2F4920,#1F3518);border-color:#77994A;box-shadow:0 15px 33px rgba(33,63,22,.25),0 0 0 2px #B9D915}
-.progress-steps.cover-ring-track .step-dot.done:not(.active){border-color:#9DBA79;background:linear-gradient(135deg,#F9FDF3,#E8F1D6)}
-.progress-steps.cover-ring-track .step-dot.locked{opacity:var(--ring-opacity,1);filter:saturate(.65)}
-.progress-steps.cover-ring-track .step-dot:hover:not(.locked){border-color:#85AC42;box-shadow:0 15px 29px rgba(32,56,21,.18)}
-.progress-steps.cover-ring-track .step-dot:focus-visible{outline:3px solid #B9D915;outline-offset:2px;border-radius:17px}
-.ring-face{position:relative;display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;overflow:hidden;pointer-events:none}
-.ring-topline{display:flex;justify-content:center;align-items:center;gap:9px;color:#7F9270;font:800 10px 'DM Sans',Arial,sans-serif;letter-spacing:.07em}
-.ring-icon{font:600 18px/1 'DM Sans',Arial,sans-serif;color:#688B3A}
-.progress-steps.cover-ring-track .step-dot .step-name{position:static;display:block;height:auto;max-width:100%;padding:0;color:#385326;font:800 13px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.035em;white-space:nowrap;text-align:center}
-.progress-steps.cover-ring-track .step-dot .step-index{position:static;transform:none;color:inherit;font:800 10px/1.2 'DM Sans',Arial,sans-serif}
-.ring-status{color:#87967B;font:600 9px/1.3 'DM Sans',Arial,sans-serif}
-.progress-steps.cover-ring-track .step-dot.active .ring-topline{color:#C7E58D}
-.progress-steps.cover-ring-track .step-dot.active .ring-icon{color:#C4E64C}
-.progress-steps.cover-ring-track .step-dot.active .step-name{color:#FFFFFF;font-size:15px}
-.progress-steps.cover-ring-track .step-dot.active .ring-status{color:#E3F4BA}
+.ring-face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:0;pointer-events:none}
+.ring-topline{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#EBF2E0;border:1px solid #B6CAA0;box-shadow:0 3px 8px #28461915;color:#55763C;transition:background .2s,box-shadow .2s,transform .2s}
+.ring-icon{font:600 19px/1 'DM Sans',Arial,sans-serif;color:inherit}
+.progress-steps.cover-ring-track .step-dot .step-index{position:absolute;top:-3px;right:-5px;left:auto;transform:none;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #C1D0B4;color:#4D693A;font:800 8px/1 'DM Sans',Arial,sans-serif}
+.progress-steps.cover-ring-track .step-dot .step-name{position:static;display:block;height:auto;max-width:100%;padding:0 1px;color:#405B31;font:800 10px/1.2 'DM Sans',Arial,sans-serif;white-space:normal;text-align:center;letter-spacing:0}
+.ring-status{display:none}
+.progress-steps.cover-ring-track .step-dot.active .ring-topline{background:#365524;border-color:#365524;color:#fff;box-shadow:0 0 0 3px #C5DF69,0 4px 10px #25401730}
+.progress-steps.cover-ring-track .step-dot.active .step-name{color:#294719;font-weight:900}
+.progress-steps.cover-ring-track .step-dot.done:not(.active) .ring-topline{background:#6B913F;border-color:#6B913F;color:#fff}
+.progress-steps.cover-ring-track .step-dot.locked .ring-topline{background:#F2F5EC;border-color:#D2DCC8;color:#93A486}
+.progress-steps.cover-ring-track .step-dot.locked .step-name{color:#7C8972}
+.progress-steps.cover-ring-track .step-dot:hover:not(.locked) .ring-topline{transform:scale(1.09);box-shadow:0 0 0 3px #D9E8BA}
+.progress-steps.cover-ring-track .step-dot:focus-visible{outline:2px solid #789C46;outline-offset:3px}
 .ring-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 48px 3px;color:#6E8060;font:600 10px 'DM Sans',Arial,sans-serif}
 .ring-count{min-width:124px;font-variant-numeric:tabular-nums}
 .ring-count strong{color:#365321}
@@ -674,26 +680,40 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
   .progress-wrap{padding:9px 18px 7px}
 }
 @media(max-width:650px){
-  .cover-ring-controls{grid-template-columns:30px minmax(0,1fr) 30px;gap:2px}
-  .cover-ring-arrow{width:29px;height:29px;font-size:22px}
-  .progress-viewport.cover-ring-viewport{height:115px}
-  .progress-steps.cover-ring-track .step-dot{width:197px;height:98px}
+  .cover-ring-controls{grid-template-columns:1fr 1fr;gap:3px 8px}
+  .progress-viewport.cover-ring-viewport{height:335px;grid-column:1/-1;grid-row:1}
+  .cover-ring-arrow{width:29px;height:29px;font-size:22px;grid-row:2}
+  #ringPrev{justify-self:start} #ringNext{justify-self:end}
+  .arc-guide .arc-desktop{display:none}.arc-guide .arc-mobile{display:block}
+  .arc-hub{top:17%;width:106px;height:106px}
+  .progress-steps.cover-ring-track .step-dot{top:var(--arc-mobile-y);left:var(--arc-mobile-x);width:19%;transform:translate(-50%,-17px)}
+  .ring-topline{width:34px;height:34px}.ring-icon{font-size:17px}
+  .progress-steps.cover-ring-track .step-dot .step-name{font-size:9px}
   .ring-foot{padding:0 2px 4px;gap:5px;flex-wrap:wrap}
   .ring-count{min-width:0}.ring-tip{min-width:0;font-size:9px}
   .ring-markers{order:3;width:100%;flex-basis:100%;margin-top:3px}
 }
 @media(prefers-reduced-motion:reduce){
-  .progress-steps.cover-ring-track .step-dot,.ring-markers span,.cover-ring-arrow{transition:none!important}
+  .ring-topline,.ring-markers span,.cover-ring-arrow{transition:none!important}
 }
+/* Slide Prompt Studio — header branding only. */
+.top-bar h1{font-size:clamp(34px,5vw,58px);line-height:1.04;max-width:650px;margin-bottom:10px}
+.top-bar .studio-subtitle{margin-bottom:10px}
+.top-bar .studio-slogan{font-weight:700;color:#F7FAEF;font-size:15px;line-height:1.4;margin-bottom:6px}
+.top-bar .studio-description{max-width:510px}
+.top-bar .studio-keywords{margin-top:12px;display:block}
+@media(min-width:991px){.top-bar h1,.top-bar .studio-description,.top-bar .studio-slogan{max-width:min(650px,calc(100% - 275px))}.top-bar h1{font-size:clamp(34px,3.8vw,53px)}.top-bar .studio-subtitle{margin-bottom:6px;padding:5px 12px}.top-bar .studio-slogan{font-size:14px;margin-bottom:4px}.top-bar .studio-keywords{margin-top:9px}}
+@media(max-width:650px){.top-bar h1{font-size:clamp(31px,7.8vw,44px)}.top-bar .studio-subtitle{font-size:9px;letter-spacing:1.2px}.top-bar .studio-slogan{font-size:13px}.top-bar .studio-description{max-width:100%}.top-bar .studio-keywords{margin-top:10px}}
 </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <div class="top-tag">✳ &nbsp; CREATIVE POWERPOINT STUDIO</div>
-  <h1>SLIDE <span>PROMPT</span><br>BUILDER<span class="hero-period">.</span></h1>
-  <p>Từ ý tưởng đến bài trình chiếu ấn tượng. Chọn phong cách, phối màu, layout và hiệu ứng chỉ trong vài bước.</p>
-  <div class="hero-hint">SELECT &nbsp; / &nbsp; DESIGN &nbsp; / &nbsp; GENERATE <span>↓</span></div>
+  <h1>SLIDE <span>PROMPT</span> STUDIO</h1>
+  <div class="top-tag studio-subtitle">AI-POWERED PRESENTATION DESIGN</div>
+  <p class="studio-slogan"><em>Think Smart. Design Clean. Present Better.</em></p>
+  <p class="studio-description">Transform your ideas into professional presentations with intelligent prompt engineering.</p>
+  <div class="hero-hint studio-keywords">DESIGN &nbsp; · &nbsp; STRUCTURE &nbsp; · &nbsp; CREATE</div>
   <aside class="weather-widget" aria-label="Thời tiết và giờ hiện tại">
     <div class="weather-topline">
       <div class="weather-location" title="Địa điểm đang hiển thị"><span aria-hidden="true">📍</span><span id="weatherLocation">TP. Hồ Chí Minh</span></div>
@@ -731,10 +751,13 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
     <span class="progress-overline" id="wizardStepLabel">BƯỚC 1 · MỤC ĐÍCH</span>
     <div class="progress-label">Bước <span id="doneCount">1</span> / <span id="totalSteps">9</span></div>
   </div>
-  <div class="cover-ring-controls" aria-label="Điều hướng Cover Ring 3D">
+  <div class="cover-ring-controls" aria-label="Điều hướng vòng cung Radial Arc">
     <button class="cover-ring-arrow" type="button" id="ringPrev" aria-label="Về bước trước" title="Bước trước">‹</button>
     <div class="progress-viewport cover-ring-viewport" id="progressViewport" tabindex="0" aria-label="Vuốt hoặc dùng phím mũi tên để chuyển bước">
-      <nav class="progress-steps cover-ring-track" id="progressSteps" aria-label="Chọn một trong 9 bước"></nav>
+      <nav class="progress-steps cover-ring-track" id="progressSteps" aria-label="Chọn một trong 9 bước">
+        <svg class="arc-guide" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="arc-desktop" d="M60 250 Q500 1210 940 250"/><path class="arc-mobile" d="M130 140 L130 370 Q130 650 310 810 Q500 930 690 810 Q870 650 870 370 L870 140"/></svg>
+        <div class="arc-hub" aria-hidden="true"><span class="arc-hub-icon" id="arcHubIcon">◎</span><span class="arc-hub-count" id="arcHubCount">01 / 09</span><span class="arc-hub-name" id="arcHubName">MỤC ĐÍCH</span><span class="arc-hub-status">ĐANG THỰC HIỆN</span></div>
+      </nav>
     </div>
     <button class="cover-ring-arrow" type="button" id="ringNext" aria-label="Đến bước tiếp theo" title="Bước tiếp theo">›</button>
   </div>
@@ -892,6 +915,34 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
       <div class="option-icon">🌿</div><div class="option-name">Nature Editorial</div>
       <div class="option-desc">Olive × Lime, ảnh thiên nhiên và typography mạnh như PDF mẫu</div>
       <div class="option-tag" style="background:#DCEBAA;color:#263C0D">New · Nature</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="corporate minimal: bố cục doanh nghiệp tối giản, nền đơn sắc, typography rõ, ưu tiên KPI và thông điệp quản trị" onclick="sel(this)">
+      <div class="option-icon">▥</div><div class="option-name">Corporate Minimal</div>
+      <div class="option-desc">Nền phẳng, ít chi tiết, tập trung KPI và thông điệp quản trị.</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="flat minimal: nền phẳng đơn sắc, hình khối 2D, tối giản chi tiết, nhiều khoảng trắng" onclick="sel(this)">
+      <div class="option-icon">◻</div><div class="option-name">Flat Minimal</div>
+      <div class="option-desc">Nền phẳng 100%, hình khối 2D, không bóng đổ.</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="swiss editorial: bố cục lưới, căn trái, typography sans-serif mạnh, bất đối xứng có chủ đích, nhiều khoảng trắng" onclick="sel(this)">
+      <div class="option-icon">▤</div><div class="option-name">Swiss Editorial</div>
+      <div class="option-desc">Bố cục lưới, chữ rõ, căn trái, không trang trí thừa.</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="corporate flat: nền đơn sắc, khối nội dung phẳng, biểu đồ 2D, icon đồng nhất, bố cục doanh nghiệp" onclick="sel(this)">
+      <div class="option-icon">▦</div><div class="option-name">Corporate Flat</div>
+      <div class="option-desc">Khối màu phẳng, biểu đồ 2D, icon đồng nhất.</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="soft neutral: nền trắng ngà, be hoặc xám nhạt đơn sắc, viền mảnh, tương phản chữ rõ" onclick="sel(this)">
+      <div class="option-icon">◉</div><div class="option-name">Soft Neutral</div>
+      <div class="option-desc">Tông trung tính dịu mắt, viền mảnh, không gradient.</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="line outline: đường nét mảnh, icon outline, sơ đồ và connector rõ ràng, ít mảng màu" onclick="sel(this)">
+      <div class="option-icon">◇</div><div class="option-name">Line Outline</div>
+      <div class="option-desc">Icon nét mảnh, sơ đồ rõ ràng, ít mảng nền.</div>
+    </div>
+    <div class="option-card" data-key="style" data-flat-style="true" data-val="monochrome clean: một họ màu chủ đạo kết hợp trắng, xám hoặc đen, dùng sắc độ phẳng, không pha nhiều màu" onclick="sel(this)">
+      <div class="option-icon">◐</div><div class="option-name">Monochrome Clean</div>
+      <div class="option-desc">Một họ màu chủ đạo, sắc độ phẳng, đồng nhất.</div>
     </div>
   </div>
   <div class="type-panel" aria-labelledby="typographyHeading">
@@ -1246,10 +1297,10 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
   </div>
 
   <div class="sub-label">File đính kèm</div>
-  <div class="toggle-row" id="t_logo" onclick="tog('t_logo','extra_logo','tôi sẽ đính kèm file logo — hãy đặt logo góc trên bên phải mỗi slide, không làm biến dạng tỉ lệ')">
+  <div class="toggle-row" id="t_logo" onclick="tog('t_logo','extra_logo','tôi sẽ đính kèm file logo — hãy đặt logo góc trên bên trái mỗi slide, không làm biến dạng tỉ lệ')">
     <div class="toggle-left">
       <div class="toggle-icon">🏷️</div>
-      <div><div class="toggle-label">Tôi có logo (sẽ đính kèm)</div><div class="toggle-hint">Đặt logo góc trên phải mỗi slide</div></div>
+      <div><div class="toggle-label">Tôi có logo (sẽ đính kèm)</div><div class="toggle-hint">Đặt logo góc trên trái mỗi slide</div></div>
     </div>
     <div class="toggle-switch"></div>
   </div>
@@ -1451,7 +1502,14 @@ const englishOptions = {
     'editorial magazine style: creative asymmetrical compositions and expressive oversized typography',
     'corporate professional: balanced layouts and a navy palette suitable for established enterprises',
     'playful and colorful: bright hues, abundant icons, educational and approachable style',
-    'nature editorial: deep olive background, lime accents, nature imagery, bold oversized headings and fine outlines — inspired by Green Modern Nature'
+    'nature editorial: deep olive background, lime accents, nature imagery, bold oversized headings and fine outlines — inspired by Green Modern Nature',
+    "corporate minimal: restrained executive design, solid backgrounds, precise alignment, clear typography, and emphasis on KPIs and decision-ready messages",
+    "flat minimal: solid backgrounds, simple flat 2D shapes, minimal detail and generous whitespace",
+    "Swiss editorial: modular grid, left-aligned sans-serif typography, purposeful asymmetry, precise alignment and generous whitespace",
+    "corporate flat: solid backgrounds, flat modular content blocks, 2D business charts and consistent icons",
+    "soft neutral: solid off-white, beige or light gray surfaces, restrained thin borders and readable text contrast",
+    "line outline: thin consistent strokes, outline icons, clear connectors and diagrams, with minimal solid fills",
+    "monochrome clean: one primary hue with solid tints and shades plus white, gray or black, without unrelated accent hues"
   ],
   color: [
     '#607D31 (nature olive)',
@@ -1478,7 +1536,7 @@ const englishOptions = {
 };
 
 const englishExtras = {
-  extra_logo: 'I will attach a logo — place it in the top-right corner of each slide without distorting its aspect ratio',
+  extra_logo: 'I will attach a logo — place it in the top-left corner of each slide without distorting its aspect ratio',
   extra_img: 'I will attach real photos (products, team, brand) — use them where relevant and preserve their aspect ratios',
   extra_stat: 'include at least one impactful big-stat slide featuring a large number',
   extra_cta: 'make the final slide a clear call to action with a concrete next step',
@@ -1672,6 +1730,27 @@ function motionInstructions(english, canva=false) {
   return lines;
 }
 
+function isFlatStyle() {
+  return !!document.querySelector('[data-key="style"][data-flat-style="true"].selected');
+}
+
+function flatStyleInstructions(english) {
+  if (!isFlatStyle()) return [];
+  const lines = english ? [
+    '• PRIORITY — FLAT DESIGN: Use solid, matte, single-color canvas backgrounds only. No gradients (including subtle gradients), glossy effects, drop shadows, 3D shading, bevels, glassmorphism, reflections, glows, blurred blobs, or AI-generated decorative background imagery.',
+    '• Use flat 2D shapes, clean typography, clear alignment and generous whitespace. Use photos, charts or icons only when they communicate useful information; do not add decorative visuals merely to fill space.',
+    '• This rule overrides gradient presets, decorative layout instructions and mandatory decoration. If a full-bleed image layout is selected, place the relevant image in a content region on a solid background instead. Treat selected gradient colors as separate solid HEX colors, never as a blend.'
+  ] : [
+    '• ƯU TIÊN — THIẾT KẾ PHẲNG: Chỉ sử dụng nền màu đơn sắc dạng lì. Không gradient (kể cả gradient nhẹ), hiệu ứng bóng, bóng đổ, đổ khối 3D, viền nổi, kính mờ, phản chiếu, phát sáng, mảng màu làm mờ hoặc ảnh nền trang trí do AI tạo.',
+    '• Dùng hình khối 2D phẳng, chữ rõ, căn chỉnh nhất quán và nhiều khoảng trắng. Chỉ dùng ảnh, biểu đồ hoặc icon khi giúp truyền đạt thông tin; không thêm chi tiết trang trí chỉ để lấp khoảng trống.',
+    '• Quy tắc này ưu tiên hơn preset gradient, yêu cầu layout trang trí và yêu cầu bắt buộc có hình trang trí. Nếu chọn layout ảnh phủ toàn trang, đặt ảnh liên quan trong vùng nội dung trên nền đơn sắc. Dùng các mã HEX của preset gradient như màu phẳng riêng biệt, không pha chuyển màu.'
+  ];
+  if (state.style.startsWith('monochrome clean:')) lines.push(english
+    ? '• MONOCHROME PRIORITY: Use the selected primary HEX as the only chromatic hue; use solid tints/shades of that hue and neutral white, gray or black for background and accent. This overrides unrelated base/accent hues in the selected palette; retain the 60:30:10 balance as a guide, not a requirement to use three distinct hues.'
+    : '• ƯU TIÊN ĐƠN SẮC: Chỉ dùng màu chủ đạo HEX đã chọn làm họ màu duy nhất; dùng sắc độ phẳng của màu đó và trắng, xám hoặc đen cho nền và màu nhấn. Quy tắc này ưu tiên hơn màu nền/nhấn khác họ trong palette; giữ tỷ lệ 60:30:10 như hướng dẫn, không bắt buộc ba họ màu.');
+  return lines;
+}
+
 function choiceText(key) {
   if (!state[key]) return state.outputLanguage === 'en' ? '[not selected]' : '[chưa chọn]';
   if (state.outputLanguage === 'vi') return state[key];
@@ -1748,7 +1827,7 @@ function initProgress() {
     icon.className='ring-icon'; icon.setAttribute('aria-hidden','true');
     icon.textContent=STEP_ICONS[i]; top.appendChild(icon);
     const number=document.createElement('span');
-    number.className='step-index'; number.textContent=String(i+1).padStart(2,'0')+' / '+String(TOTAL).padStart(2,'0');
+    number.className='step-index'; number.textContent=String(i+1).padStart(2,'0');
     number.setAttribute('aria-hidden','true'); top.appendChild(number);
     const name=document.createElement('span');
     name.className='step-name'; name.textContent=STEP_LABELS[i];
@@ -1808,24 +1887,22 @@ function refreshProgress() {
   document.getElementById('doneCount').textContent=currentStep+1;
   document.getElementById('wizardStepLabel').textContent='BƯỚC '+(currentStep+1)+' · '+STEP_LABELS[currentStep];
   document.getElementById('ringCount').innerHTML='<strong>'+String(currentStep+1).padStart(2,'0')+' / '+String(TOTAL).padStart(2,'0')+'</strong> · '+STEP_LABELS[currentStep];
+  document.getElementById('arcHubIcon').textContent=STEP_ICONS[currentStep];
+  document.getElementById('arcHubCount').textContent=String(currentStep+1).padStart(2,'0')+' / '+String(TOTAL).padStart(2,'0');
+  document.getElementById('arcHubName').textContent=STEP_LABELS[currentStep];
   const reachable=highestReachableStep();
   for(let i=0;i<TOTAL;i++){
     const d=document.getElementById('dot'+i);
     const locked=i>reachable;
-    const offset=i-currentStep;
-    const depth=Math.abs(offset);
-    const sign=Math.sign(offset);
-    const slot=depth===0?0:depth===1?1:depth===2?1.73:2.30;
-    const compact=window.matchMedia('(max-width:650px)').matches;
-    const gap=compact?120:166;
-    d.style.setProperty('--ring-x',sign*slot*gap+'px');
-    d.style.setProperty('--ring-angle',sign*(depth===0?0:-38)+'deg');
-    d.style.setProperty('--ring-scale',String([1,.81,.63,.48][Math.min(depth,3)]));
-    d.style.setProperty('--ring-opacity',String([1,.85,.58,.31][Math.min(depth,3)]));
-    d.style.zIndex=String(10-Math.min(depth,8));
-    d.style.visibility=depth>3?'hidden':'visible';
-    d.style.pointerEvents=depth>3?'none':'auto';
-    d.tabIndex=depth>2?-1:0;
+    const desktopX=[6,17,28,39,50,61,72,83,94];
+    const desktopY=[25,46,61,70,73,70,61,46,25];
+    const mobileX=[13,13,16,31,50,69,84,87,87];
+    const mobileY=[14,37,62,81,87,81,62,37,14];
+    d.style.setProperty('--arc-x',desktopX[i]+'%');
+    d.style.setProperty('--arc-y',desktopY[i]+'%');
+    d.style.setProperty('--arc-mobile-x',mobileX[i]+'%');
+    d.style.setProperty('--arc-mobile-y',mobileY[i]+'%');
+    d.tabIndex=locked?-1:0;
     d.className='step-dot'+(i<currentStep?' done':i===currentStep?' active':'')+(locked?' locked':'');
     d.setAttribute('aria-label','Bước '+(i+1)+': '+STEP_LABELS[i]+(locked?' — cần hoàn tất các bước trước':''));
     d.setAttribute('aria-disabled',String(locked));
@@ -2020,6 +2097,7 @@ function buildInfographicPrompt(english,canva){
     lines.push('Typography    : '+font+' sans-serif ONLY; main infographic heading '+heading+' pt (×3), section headings '+section+' pt (×1.5), body labels '+body+' pt (×1). Keep the exact 1 : 1.5 : 3 hierarchy and never distort the font.');
     lines.push('Language      : English — translate non-English source faithfully, preserving values and units.');
     lines.push('Design rules:');
+    lines.push(...flatStyleInstructions(true));
     lines.push('• Organize information in a clear reading order with one main takeaway, concise sections, icons and appropriate diagrams or charts.');
     lines.push('• Prefer data visualization over long text; use consistent spacing, high contrast and readable labels at the selected canvas size.');
     lines.push('• Do not invent statistics, sources, quotes or comparisons. Every numerical insight must be grounded in the supplied content.');
@@ -2039,6 +2117,7 @@ function buildInfographicPrompt(english,canva){
     lines.push('Typography    : chỉ dùng font không chân '+font+'; tiêu đề chính infographic '+heading+' pt (×3), tiêu đề từng phần '+section+' pt (×1.5), nội dung '+body+' pt (×1). Giữ đúng tỷ lệ 1 : 1.5 : 3 và không bóp méo chữ.');
     lines.push('Ngôn ngữ      : Tiếng Việt — dịch nội dung nguồn khi cần, giữ nguyên số liệu và đơn vị.');
     lines.push('Quy tắc thiết kế:');
+    lines.push(...flatStyleInstructions(false));
     lines.push('• Có một thông điệp chính; sắp xếp thông tin theo luồng đọc rõ, chia mục ngắn, dùng icon, biểu đồ và sơ đồ phù hợp.');
     lines.push('• Ưu tiên trực quan hóa thay vì nhiều chữ; giữ khoảng trắng, tương phản cao và nhãn đủ lớn ở kích thước đã chọn.');
     lines.push('• Không tự bịa số liệu, nguồn, trích dẫn hoặc so sánh. Mọi insight định lượng phải dựa trên nội dung cung cấp.');
@@ -2052,7 +2131,7 @@ function buildInfographicPrompt(english,canva){
     extras.forEach(key=>{
       if(key==='extra_cta') lines.push(english?'• Add a concise call-to-action at the bottom of the last infographic page.':'• Đặt lời kêu gọi hành động ngắn ở cuối trang infographic cuối cùng.');
       else if(key==='extra_min') lines.push(english?'• Keep text extremely concise, using short visual labels instead of paragraphs.':'• Cực kỳ ít chữ; ưu tiên nhãn ngắn và hình trực quan thay cho đoạn văn dài.');
-      else if(key==='extra_logo') lines.push(english?'• Place the supplied logo in an unobtrusive top corner without distortion.':'• Đặt logo đã cung cấp ở góc trên phù hợp, không làm méo tỷ lệ.');
+      else if(key==='extra_logo') lines.push(english?'• Place the supplied logo in the top-left corner without distortion.':'• Đặt logo đã cung cấp ở góc trên bên trái, không làm méo tỷ lệ.');
       else if(key==='extra_stat') lines.push(english?'• Highlight at least one important data point or number.':'• Nhấn mạnh ít nhất một con số hoặc dữ liệu quan trọng.');
       else lines.push('• '+(english?(englishExtras[key]||state.extras[key]):state.extras[key]));
     });
@@ -2094,8 +2173,9 @@ function buildPrompt(){
     }
     lines.push(...motionInstructions(true,canva));
     lines.push('\nDesign guidelines:');
+    lines.push(...flatStyleInstructions(true));
     lines.push('• Create polished, professional slides without overcrowding them with text');
-    lines.push('• Include a visual element on every slide (icon, photo, chart, or decorative shape)');
+    if (!isFlatStyle()) lines.push('• Include a visual element on every slide (icon, photo, chart, or decorative shape)');
     lines.push('• Follow the strict typography sizes and sans-serif font specified above');
     lines.push('• Use English for all slide titles, labels, charts, and body text');
     lines.push('• Translate any non-English source material into natural, professional English while preserving names, facts, figures, and units');
@@ -2129,8 +2209,9 @@ function buildPrompt(){
     }
     lines.push(...motionInstructions(false,canva));
     lines.push('\nQuy tắc thiết kế:');
+    lines.push(...flatStyleInstructions(false));
     lines.push('• Thiết kế đẹp, chuyên nghiệp — không nhồi quá nhiều text vào 1 slide');
-    lines.push('• Mỗi slide cần có visual element (icon, hình, chart hoặc shape trang trí)');
+    if (!isFlatStyle()) lines.push('• Mỗi slide cần có visual element (icon, hình, chart hoặc shape trang trí)');
     lines.push('• Tuân thủ chính xác font không chân và tỷ lệ cỡ chữ đã khóa ở trên');
     lines.push('• Toàn bộ tiêu đề, nhãn, biểu đồ và nội dung slide dùng tiếng Việt');
     lines.push('• Nếu tài liệu gốc không phải tiếng Việt, hãy dịch tự nhiên và chính xác, giữ nguyên tên riêng, số liệu và đơn vị');
