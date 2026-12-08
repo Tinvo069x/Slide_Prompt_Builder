@@ -704,6 +704,33 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
 .top-bar .studio-keywords{margin-top:12px;display:block}
 @media(min-width:991px){.top-bar h1,.top-bar .studio-description,.top-bar .studio-slogan{max-width:min(650px,calc(100% - 275px))}.top-bar h1{font-size:clamp(34px,3.8vw,53px)}.top-bar .studio-subtitle{margin-bottom:6px;padding:5px 12px}.top-bar .studio-slogan{font-size:14px;margin-bottom:4px}.top-bar .studio-keywords{margin-top:9px}}
 @media(max-width:650px){.top-bar h1{font-size:clamp(31px,7.8vw,44px)}.top-bar .studio-subtitle{font-size:9px;letter-spacing:1.2px}.top-bar .studio-slogan{font-size:13px}.top-bar .studio-description{max-width:100%}.top-bar .studio-keywords{margin-top:10px}}
+
+/* Brand & title alignment: conditional, compact visual radio cards. */
+#logoTitleAlignment[hidden]{display:none!important}
+#logoTitleAlignment{margin:0 0 12px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.logo-align-heading{font-size:13px;font-weight:800;margin-bottom:3px}
+.logo-align-note{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.logo-align-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.logo-align-card{display:block;position:relative;cursor:pointer;min-width:0}
+.logo-align-card:first-child{grid-column:1/-1}
+.logo-align-card input{position:absolute;opacity:0;width:1px;height:1px}
+.logo-align-body{display:block;border:1px solid var(--border);border-radius:9px;background:var(--card);padding:9px;height:100%;box-sizing:border-box}
+.logo-align-card input:checked+.logo-align-body{border-color:var(--selected-border);background:var(--selected-bg);box-shadow:inset 0 0 0 1px var(--selected-border)}
+.logo-align-card input:focus-visible+.logo-align-body{outline:2px solid var(--accent);outline-offset:2px}
+.logo-align-card:first-child .logo-align-body{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo-align-name{display:block;font-size:12px;font-weight:800;line-height:1.3}
+.logo-align-desc{display:block;font-size:10px;color:var(--muted);line-height:1.4;margin-top:3px}
+.logo-mini{display:block;position:relative;aspect-ratio:16/9;background:#fff;border:1px solid #cbd5c0;border-bottom:3px solid #60c96d;border-radius:4px;margin-bottom:7px;overflow:hidden}
+.logo-mini i{position:absolute;left:6%;top:9%;height:10%;width:19%;background:#252525;border-radius:1px}
+.logo-mini b{position:absolute;height:6%;background:#384b2d;border-radius:1px}
+.logo-mini em{position:absolute;left:6%;top:44%;width:88%;height:40%;background:repeating-linear-gradient(to bottom,#e3e8df 0,#e3e8df 7%,transparent 7%,transparent 25%)}
+.logo-mini.below b{top:28%;left:6%;width:62%}
+.logo-mini.inline b{top:11%;left:31%;width:63%}
+.logo-mini.center b{top:28%;left:25%;width:50%}
+.logo-mini.editorial b{top:27%;left:10%;width:53%;box-shadow:0 7px 0 #384b2d}
+.logo-mini.editorial:after{content:'';position:absolute;left:6%;top:25%;width:2%;height:20%;background:#60c96d}
+.logo-mini.editorial em{top:52%}
+@media(max-width:600px){.logo-align-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1300,10 +1327,21 @@ body{background:radial-gradient(circle at 5% 15%,#E9EED8 0,transparent 26%),#F2F
   <div class="toggle-row" id="t_logo" onclick="tog('t_logo','extra_logo','tôi sẽ đính kèm file logo — hãy đặt logo góc trên bên trái mỗi slide, không làm biến dạng tỉ lệ')">
     <div class="toggle-left">
       <div class="toggle-icon">🏷️</div>
-      <div><div class="toggle-label">Tôi có logo (sẽ đính kèm)</div><div class="toggle-hint">Đặt logo góc trên trái mỗi slide</div></div>
+      <div><div class="toggle-label">Tôi có logo (sẽ đính kèm)</div><div class="toggle-hint">Đặt logo góc trên trái mỗi slide · chọn cách căn tiêu đề</div></div>
     </div>
     <div class="toggle-switch"></div>
   </div>
+  <fieldset id="logoTitleAlignment" hidden>
+    <div class="logo-align-heading">Brand &amp; Title Alignment · Vị trí tiêu đề</div>
+    <div class="logo-align-note">Chọn 1 bố cục. Logo luôn ở góc trên trái; font và cỡ chữ đã chọn vẫn giữ nguyên.</div>
+    <div class="logo-align-grid">
+      <label class="logo-align-card"><input type="radio" name="logo-title-layout" value="auto" checked onchange="setLogoTitleAlignment(this.value)"><span class="logo-align-body"><span class="logo-align-name">✦ Auto Smart Alignment (khuyên dùng)</span><span class="logo-align-desc">Bìa ở giữa · slide nội dung dưới logo, cùng trục căn trái</span></span></label>
+      <label class="logo-align-card"><input type="radio" name="logo-title-layout" value="below" onchange="setLogoTitleAlignment(this.value)"><span class="logo-align-body"><span class="logo-mini below" aria-hidden="true"><i></i><b></b><em></em></span><span class="logo-align-name">Below Logo</span><span class="logo-align-desc">Tiêu đề dưới logo, căn trái</span></span></label>
+      <label class="logo-align-card"><input type="radio" name="logo-title-layout" value="inline" onchange="setLogoTitleAlignment(this.value)"><span class="logo-align-body"><span class="logo-mini inline" aria-hidden="true"><i></i><b></b><em></em></span><span class="logo-align-name">Inline Header</span><span class="logo-align-desc">Tiêu đề bên phải logo, cùng hàng</span></span></label>
+      <label class="logo-align-card"><input type="radio" name="logo-title-layout" value="center" onchange="setLogoTitleAlignment(this.value)"><span class="logo-align-body"><span class="logo-mini center" aria-hidden="true"><i></i><b></b><em></em></span><span class="logo-align-name">Centered Title</span><span class="logo-align-desc">Tiêu đề căn giữa, dưới logo</span></span></label>
+      <label class="logo-align-card"><input type="radio" name="logo-title-layout" value="editorial" onchange="setLogoTitleAlignment(this.value)"><span class="logo-align-body"><span class="logo-mini editorial" aria-hidden="true"><i></i><b></b><em></em></span><span class="logo-align-name">Editorial Title</span><span class="logo-align-desc">Căn trái, nhấn đường line mảnh</span></span></label>
+    </div>
+  </fieldset>
   <div class="toggle-row" id="t_img" onclick="tog('t_img','extra_img','tôi sẽ đính kèm hình ảnh thực tế (ảnh sản phẩm, team, thương hiệu) — hãy dùng chúng vào slide phù hợp và giữ nguyên tỉ lệ ảnh, không làm biến dạng')">
     <div class="toggle-left">
       <div class="toggle-icon">🖼️</div>
@@ -1448,7 +1486,7 @@ const state = {
   content:'', outputLanguage:'vi', outputPlatform:'pptx',
   typography:{ font:'Arial', body:18 },
   palette:{ base:'#18240D', primary:'#607D31', accent:'#B9D915' },
-  baseWasEdited:false
+  baseWasEdited:false, logoTitleAlignment:'auto'
 };
 const STEP_LABELS = [
   'MỤC ĐÍCH','NGƯỜI XEM','PHONG CÁCH','PHỐI MÀU',
@@ -1990,6 +2028,7 @@ function setPurposeMode(mode) {
   if (mode===state.purposeMode) return;
   const infographic=mode==='infographic';
   state.purposeMode=mode;
+  syncLogoTitleAlignment();
   document.body.classList.toggle('infographic-mode',infographic);
   document.getElementById('countStepTitle').textContent=infographic?'Số trang infographic':'Số lượng slide';
   document.getElementById('infographicFormatWrap').hidden=!infographic;
@@ -2072,7 +2111,40 @@ function tog(id,key,val){
   if (row.getAttribute('role') === 'switch') row.setAttribute('aria-checked',String(on));
   if(on) state.extras[key]=val;
   else delete state.extras[key];
+  if(key==='extra_logo') syncLogoTitleAlignment();
   buildPrompt();
+}
+
+
+const logoTitleLayouts = {
+  auto:{en:'Center the cover title in the main canvas below the logo; place all ordinary content-slide headers below the logo, aligned to its left edge on a consistent grid. Section dividers may use centered titles.',vi:'Căn giữa tiêu đề trang bìa trong vùng nội dung dưới logo; mọi header slide nội dung đặt dưới logo, cùng trục căn trái và lưới cố định. Trang phân chương có thể căn giữa.'},
+  below:{en:'Place cover and content titles below the logo, aligned to its left edge. Use consistent content-header position and spacing.',vi:'Đặt tiêu đề bìa và nội dung bên dưới logo, cùng trục căn trái. Giữ vị trí và khoảng cách header nội dung nhất quán.'},
+  inline:{en:'Place content headers to the right of the logo on the same row, with a clear gap and an independent title box. Use this arrangement consistently only if all headers fit at the locked font size; otherwise use Below Logo for all content slides. Keep the cover title centered below the logo.',vi:'Đặt header nội dung bên phải logo trên cùng hàng, có khoảng cách và hộp tiêu đề riêng. Chỉ dùng đồng nhất nếu mọi header vừa ở cỡ chữ đã khóa; nếu không, chuyển toàn bộ header nội dung xuống dưới logo. Tiêu đề bìa căn giữa dưới logo.'},
+  center:{en:'Center the cover title in the main canvas; horizontally center all content headers in a consistent title band below the logo. Never overlap the logo.',vi:'Căn giữa tiêu đề bìa trong vùng nội dung; căn giữa theo chiều ngang mọi header nội dung trong dải tiêu đề cố định bên dưới logo. Không chồng lên logo.'},
+  editorial:{en:'Use a left-aligned title below the logo with a restrained thin flat accent line beside the title. Keep one consistent header grid across ordinary content slides; no decorative gradients or shadows for the header.',vi:'Căn trái tiêu đề dưới logo, thêm đường nhấn mảnh dạng phẳng bên cạnh. Giữ cùng lưới header cho các slide nội dung; không dùng gradient hay bóng trang trí cho header.'}
+};
+function syncLogoTitleAlignment(){
+  document.getElementById('logoTitleAlignment').hidden=!(state.extras.extra_logo && state.purposeMode==='presentation');
+}
+function setLogoTitleAlignment(value){
+  if(!Object.prototype.hasOwnProperty.call(logoTitleLayouts,value))return;
+  state.logoTitleAlignment=value;
+  buildPrompt();
+}
+function logoTitleInstructions(english){
+  if(!state.extras.extra_logo || state.purposeMode!=='presentation')return [];
+  const mode=logoTitleLayouts[state.logoTitleAlignment] || logoTitleLayouts.auto;
+  return english ? [
+    'Brand & title alignment: '+mode.en,
+    '• Preserve the supplied logo artwork, aspect ratio, and fixed top-left position. When a corporate slide template is supplied, retain its existing logo placement and footer. Otherwise use approximately 3% slide-width left margin and 5% slide-height top margin for the logo.',
+    '• Reserve a dedicated logo safe zone; leave a clear gap between the logo and title, and keep text, charts and imagery outside that zone. Use a consistent title band and leave enough space below for content.',
+    '• Apply the selected title alignment without changing the locked typography sizes, font, color system, or ordinary content-header consistency. Shorten or wrap long titles; never overlap or shrink them to fit.'
+  ] : [
+    'Căn chỉnh logo & tiêu đề: '+mode.vi,
+    '• Giữ nguyên hình logo, tỷ lệ và vị trí góc trên trái. Nếu có template doanh nghiệp, giữ vị trí logo và footer gốc. Nếu không, dùng lề trái khoảng 3% chiều rộng slide và lề trên khoảng 5% chiều cao slide cho logo.',
+    '• Dành vùng an toàn riêng cho logo; chừa khoảng cách rõ ràng với tiêu đề, không đặt chữ, biểu đồ hay hình ảnh trong vùng này. Dùng vùng tiêu đề nhất quán và chừa đủ không gian cho nội dung.',
+    '• Áp dụng căn chỉnh đã chọn nhưng giữ nguyên cỡ chữ, font, hệ màu và sự đồng nhất header nội dung đã khóa. Rút gọn hoặc xuống dòng tiêu đề dài; không chồng lấn hoặc thu nhỏ chữ để vừa.'
+  ];
 }
 
 function buildInfographicPrompt(english,canva){
@@ -2171,6 +2243,7 @@ function buildPrompt(){
       lines.push('\nAdditional requirements:');
       extras.forEach(([key, val]) => lines.push('• ' + (englishExtras[key] || val)));
     }
+    lines.push(...logoTitleInstructions(true));
     lines.push(...motionInstructions(true,canva));
     lines.push('\nDesign guidelines:');
     lines.push(...flatStyleInstructions(true));
@@ -2207,6 +2280,7 @@ function buildPrompt(){
       lines.push('\nYêu cầu thêm:');
       extras.forEach(val => lines.push('• '+val));
     }
+    lines.push(...logoTitleInstructions(false));
     lines.push(...motionInstructions(false,canva));
     lines.push('\nQuy tắc thiết kế:');
     lines.push(...flatStyleInstructions(false));
